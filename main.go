@@ -81,4 +81,9 @@ func main() {
 	for normalisee, donnees := range cfg.pages {
 		fmt.Printf("%s - %s\n", normalisee, donnees.Heading)
 	}
+
+	if err := writeJSONReport(cfg.pages, "report.json"); err != nil {
+		fmt.Printf("error writing report: %v\n", err)
+		os.Exit(1)
+	}
 }
